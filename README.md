@@ -46,7 +46,7 @@ MathTree.parse("\\frac{1}{2}")             // [.fraction([.text("1")], [.text("2
 swift test
 ```
 
-XCTest 49개입니다. 리눅스(swift:6.0 도커 이미지, 네트워크 없음)에서 49개 모두 통과했습니다. 맥에서는 아직 돌려 보지 않았습니다. 같은 `swift test`를 `.github/workflows/ci.yml`이 macOS와 Ubuntu에서 돌리도록 해 두었습니다.
+XCTest 49개입니다. 리눅스(swift:6.0 도커 이미지, 네트워크 없음)에서 49개 모두 통과했습니다. GitHub의 맥(macOS)과 Ubuntu에서도 같은 테스트가 통과했습니다(`.github/workflows/ci.yml`).
 
 테스트가 다루는 것: 닫히지 않은 코드 묶음, 어느 길이에서 잘라도 멈추지 않는지, 겹친 강조, 조사가 붙은 강조, 코드 안의 수식, 가격 글, 닫히지 않은 수식, 깨진 LaTeX와 아주 깊은 묶음, 표의 칸 수가 다른 경우, `\|`가 든 표 칸, 연도로 시작하는 글(`1945. 8월`)이 목록이 되지 않는지.
 
