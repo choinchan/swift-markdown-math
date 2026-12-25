@@ -44,6 +44,10 @@ final class MathTextTests: XCTestCase {
         XCTAssertEqual(MathText.prepare("$\\text{``a''}$"), "\\`\\`a′′")
     }
 
+    func testVeryDeepRootDegreeDoesNotOverflowTheStack() {
+        _ = MathText.render(String(repeating: "\\sqrt[", count: 100_000))
+    }
+
     func testFenceIsLeftAlone() {
         let source = "```\n$x^2$\n```\n$y^2$"
         XCTAssertEqual(MathText.prepare(source), "```\n$x^2$\n```\ny²")
