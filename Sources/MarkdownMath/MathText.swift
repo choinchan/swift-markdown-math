@@ -243,19 +243,21 @@ private struct MathScanner {
 
     /// 같은 개수의 백틱을 만날 때까지는 코드라 그대로 둔다
     private mutating func backticks() {
-        let count = runLength("`", from: index)
-        var position = index + count
-        var end = index + count
-        while position < chars.count {
-            let length = runLength("`", from: position)
-            if length == count {
-                end = position + length
-                break
-            }
-            position += Swift.max(1, length)
-        }
+        let end = codeEnd(from: index) ?? index + runLength("`", from: index)
         out += String(chars[index..<end])
         index = end
+    }
+
+    /// 백틱 코드가 끝난 다음 자리. 닫는 백틱이 없으면 코드가 아니므로 nil
+    private func codeEnd(from start: Int) -> Int? {
+        let count = runLength("`", from: start)
+        var position = start + count
+        while position < chars.count {
+            let length = runLength("`", from: position)
+            if length == count { return position + length }
+            position += Swift.max(1, length)
+        }
+        return nil
     }
 
     private mutating func tildes() {
@@ -284,7 +286,7 @@ private struct MathScanner {
         index += 1
     }
 
-    /// 홑 $ 의 닫는 자리: 빈 줄을 넘지 않는 첫 $
+    /// 홑 $ 의 닫는 자리: 빈 줄이나 백틱 코드를 넘지 않는 첫 $
     private func closingDollar(from start: Int) -> Int? {
         var position = start
         var lineIsBlank = false
@@ -296,6 +298,13 @@ private struct MathScanner {
                 continue
             }
             if character == "$" { return position }
+            if character == "`" {
+                // 코드 안의 $ 를 닫는 $ 로 읽지 않는다: '비용은 $5, 변수는 `$HOME`'
+                if codeEnd(from: position) != nil { return nil }
+                position += runLength("`", from: position)
+                lineIsBlank = false
+                continue
+            }
             if character == "\n" {
                 if lineIsBlank { return nil }
                 lineIsBlank = true

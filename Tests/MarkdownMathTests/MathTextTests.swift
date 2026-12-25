@@ -36,6 +36,14 @@ final class MathTextTests: XCTestCase {
         XCTAssertEqual(MathText.prepare("코드 `$x^2$` 와 $y^2$"), "코드 `$x^2$` 와 y²")
     }
 
+    func testDollarInsideCodeDoesNotCloseAPrice() {
+        XCTAssertEqual(MathText.prepare("비용은 $5, 변수는 `$HOME` 이에요"), "비용은 $5, 변수는 `$HOME` 이에요")
+    }
+
+    func testBackticksThatAreNotCodeStayInsideMath() {
+        XCTAssertEqual(MathText.prepare("$\\text{``a''}$"), "\\`\\`a′′")
+    }
+
     func testFenceIsLeftAlone() {
         let source = "```\n$x^2$\n```\n$y^2$"
         XCTAssertEqual(MathText.prepare(source), "```\n$x^2$\n```\ny²")
