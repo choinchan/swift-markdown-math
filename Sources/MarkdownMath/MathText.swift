@@ -343,11 +343,13 @@ private struct LatexReader {
     }
 
     private mutating func optionalArgument() -> String? {
-        guard index < chars.count, chars[index] == "[" else { return nil }
+        guard index < chars.count, chars[index] == "[", depth < 40 else { return nil }
         index += 1
+        depth += 1
         var out = ""
         while index < chars.count, chars[index] != "]" { out += next() }
         index += 1
+        depth -= 1
         return out
     }
 
